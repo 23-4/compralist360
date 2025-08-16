@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: compralist_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: compralistdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: orellana
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
